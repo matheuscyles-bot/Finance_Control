@@ -64,6 +64,6 @@ LEGACY_CATEGORY_RENAMES = {
 # Categorias usadas quando uma importação traz um nome desconhecido.
 FALLBACK_CATEGORY = {"income": "Outras receitas", "expense": "Outras despesas"}
 
-PAGE_SIZE = 200          # linhas carregadas por vez na lista de movimentações
+PAGE_SIZE = 50          # linhas carregadas por vez na lista de movimentações
 BACKUP_KEEP = 20         # quantidade de backups automáticos mantidos
 MAX_INSTALLMENTS = 60
