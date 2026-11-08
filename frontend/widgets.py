@@ -312,6 +312,8 @@ class Card(tk.Canvas):
         self._draw()
 
     def _enter(self, _e=None):
+        if not motion.ANIM_CARD_HOVER:
+            return
         if self._watch is None:
             self._chan.run(self, self._lift, 1.0, 0.2, "power2.out", self._set_lift)
             self._watch = self.after(120, self._poll)
@@ -321,6 +323,10 @@ class Card(tk.Canvas):
         if pointer_inside(self):
             self._watch = self.after(120, self._poll)
         else:
+            if not motion.ANIM_CARD_HOVER:
+                self._lift = 0.0
+                self._draw()
+                return
             self._chan.run(self, self._lift, 0.0, 0.25, "power2.out", self._set_lift)
 
 
